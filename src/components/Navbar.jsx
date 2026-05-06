@@ -1,63 +1,32 @@
-import React from "react";
+// src/components/Navbar.js
+import { Link, useLocation } from 'react-router-dom';
+import './Navbar.css';
 
 function Navbar() {
+  const location = useLocation();
+  const isActive = (path) => location.pathname === path;
+
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
-      <div className="container">
+    <nav className="navbar">
+      <Link to="/" className="nav-logo">✦ HomeDecor</Link>
 
-        {/* Logo / Brand */}
-        <a className="navbar-brand fw-bold" href="#">
-          Jersey Haven
-        </a>
+      <div className="nav-links">
+  <Link to="/" className={`nav-link ${isActive('/') ? 'active' : ''}`}>Home</Link>
+  <Link to="/livingroom" className={`nav-link ${isActive('/livingroom') ? 'active' : ''}`}>Living Room</Link>
+  <Link to="/diningroom" className={`nav-link ${isActive('/diningroom') ? 'active' : ''}`}>Dining Room</Link>
+  <Link to="/kitchen" className={`nav-link ${isActive('/kitchen') ? 'active' : ''}`}>Kitchen</Link>
+  <Link to="/bedroom" className={`nav-link ${isActive('/bedroom') ? 'active' : ''}`}>Bedroom</Link>
+  <Link to="/outdoor" className={`nav-link ${isActive('/outdoor') ? 'active' : ''}`}>Outdoor</Link>
+  <Link to="/about" className={`nav-link ${isActive('/about') ? 'active' : ''}`}>About Us</Link>
+</div>
 
-        {/* Mobile Toggle Button */}
-        <button
-          className="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarContent"
-        >
-          <span className="navbar-toggler-icon"></span>
-        </button>
+      <div className="nav-actions">
+        <Link to="/signin" className="nav-btn signin">Sign In</Link>
+        <Link to="/signup" className="nav-btn signup">Sign Up</Link>
 
-        {/* Navbar Content */}
-        <div className="collapse navbar-collapse" id="navbarContent">
-
-          {/* Links */}
-          <ul className="navbar-nav ms-auto mb-2 mb-lg-0">
-            <li className="nav-item">
-              <a className="nav-link active" href="#">Premier League</a>
-            </li>
-
-            <li className="nav-item">
-              <a className="nav-link" href="#">Across Europe</a>
-            </li>
-
-            <li className="nav-item">
-              <a className="nav-link" href="#">Others</a>
-            </li>
-          </ul>
-
-          {/* Search Bar */}
-          <form className="d-flex ms-lg-3 my-2 my-lg-0">
-            <input
-              className="form-control me-2"
-              type="search"
-              placeholder="Search products..."
-            />
-            <button className="btn btn-outline-light" type="submit">
-              Search
-            </button>
-          </form>
-
-          {/* Cart Button */}
-          <button className="btn btn-warning ms-lg-3 mt-2 mt-lg-0">
-            Cart 🛒
-          </button>
-
-        </div>
       </div>
     </nav>
   );
 }
+
 export default Navbar;

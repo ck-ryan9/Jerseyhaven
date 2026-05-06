@@ -1,8 +1,11 @@
 import axios from 'axios';
 import React, { useState } from 'react'
+import { Nav, Navbar } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 const Signup = () => {
+    const navigate = useNavigate();
     // Initialize the hooks
     const [username, setUsername] = useState("");
     const [email, setEmail] = useState("");
@@ -64,6 +67,7 @@ const Signup = () => {
   return (
     <div className='row justify-content-center mt-4'>
         <div className="card col-md-6 shadow p-4">
+            <Navbar />
             <h1 className='text-primary'>Sign Up</h1>
 
             <h5 className='text-warning'>{loading}</h5>

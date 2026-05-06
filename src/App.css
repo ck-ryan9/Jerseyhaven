@@ -13,19 +13,9 @@
   }
 }
 
-.App-header {
-  background-color: #7c9dae;
-  min-height: 10vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: rgb(113, 43, 43);
-}
 
 .App-link {
-  color: #61dafb;
+  color: #03556b;
 }
 
 @keyframes App-logo-spin {
@@ -39,5 +29,36 @@
 .product_img{
   width: 100%;
   height: 200px;
-  object-fit: contain;
+  object-fit: cover;
+}
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #011e11 0%, #012113 50%, #e8d5b7 100%);
+  min-height: 100vh;
+}
+
+.App {
+  background: transparent; /* let body background show through */
+}
+.product-card {
+  background: linear-gradient(145deg, #cd0a4e, #c30a4b);
+  border-radius: 16px;
+  border: 1px solid rgba(212, 165, 116, 0.3);
+  box-shadow: 0 4px 15px rgba(180, 130, 80, 0.15);
+  padding: 16px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(117, 26, 30, 0.25);
+}
+.Aboutus {
+  font-size: large;
+  background: linear-gradient(135deg, #d02406, #2088ce);
+  border-radius: 16px;
+  border: 1px solid rgba(212, 165, 116, 0.3);
+  box-shadow: 0 4px 15px rgba(180, 130, 80, 0.15);
+  padding: 16px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }

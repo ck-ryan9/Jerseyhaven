@@ -1,0 +1,146 @@
+/* src/components/Navbar.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Jost:wght@400;500&display=swap');
+
+.navbar {
+  font-family: 'Jost', sans-serif;
+  background: #fdf6ec;
+  border-bottom: 1px solid rgba(180, 130, 80, 0.2);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Logo */
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: #7c4a1e;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-logo:hover {
+  color: #c8854a;
+}
+
+/* Nav Links (Home, About Us) */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: #8a6340;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: #c8854a;
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover {
+  color: #c8854a;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link.active {
+  color: #c8854a;
+}
+
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Sign In / Sign Up buttons */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-btn {
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 18px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.nav-btn.signin {
+  background: transparent;
+  color: #7c4a1e;
+  border: 1.5px solid rgba(180, 130, 80, 0.5);
+}
+
+.nav-btn.signin:hover {
+  border-color: #c8854a;
+  color: #c8854a;
+  background: rgba(200, 133, 74, 0.06);
+}
+
+.nav-btn.signup {
+  background: #7c4a1e;
+  color: #fdf6ec;
+  border: 1.5px solid #7c4a1e;
+}
+
+.nav-btn.signup:hover {
+  background: #c8854a;
+  border-color: #c8854a;
+}
+
+/* Responsive - Mobile */
+@media (max-width: 600px) {
+  .navbar {
+    padding: 0 1rem;
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    gap: 10px;
+  }
+
+  .nav-links {
+    gap: 1.2rem;
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    border-top: 1px solid rgba(180, 130, 80, 0.15);
+    padding-top: 10px;
+  }
+
+  .nav-btn {
+    padding: 6px 14px;
+    font-size: 12px;
+  }
+}
