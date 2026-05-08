@@ -27,7 +27,7 @@ const Addproducts = () => {
       formData.append("category", category);  // ← new
 
       const response = await axios.post(
-        "https://mutukuryan.alwaysdata.net/api/add_product.php",  // ← updated
+        "https://mutukuryan.alwaysdata.net/api/add_product",  // ← updated
         formData
       );
 
