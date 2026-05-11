@@ -2,6 +2,7 @@ import axios from 'axios';
 import React, { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import Loader from './Loader';
+import Orderchat from './Orderchat';
 
 const Makepayment = () => {
 
@@ -17,6 +18,8 @@ const Makepayment = () => {
     const [loading, setLoading] = useState(false);
     const [success, setSuccess] = useState("");
     const [error, setError] = useState("");
+    const [paymentSuccess, setPaymentSuccess] = useState(false);
+    const [orderRef] = useState(() => `ORD-${Date.now()}`);
 
     // Location states
     const [userLocation, setUserLocation] = useState(null);
@@ -64,7 +67,6 @@ const Makepayment = () => {
             formData.append("phone", number);
             formData.append("amount", totalAmount);
 
-            // Include location in payment request
             if (userLocation) {
                 formData.append("latitude", userLocation.latitude);
                 formData.append("longitude", userLocation.longitude);
@@ -77,6 +79,7 @@ const Makepayment = () => {
 
             setLoading(false);
             setSuccess(response.data.message);
+            setPaymentSuccess(true);
 
         } catch (error) {
             setLoading(false);
@@ -85,7 +88,7 @@ const Makepayment = () => {
     }
 
     return (
-        <div className='container mt-4'>
+        <div className='container mt-4 pb-5'>
             <h1 className='text-success mb-4'>Make Payment — Lipa Na M-Pesa</h1>
 
             <button
@@ -168,7 +171,7 @@ const Makepayment = () => {
                     {/* Location Sharing Card */}
                     <div className="card shadow p-4">
                         <h4 className="text-info mb-3">📍 Delivery Location</h4>
-                        <p className="text-muted" style={{fontSize:'13px'}}>
+                        <p className="text-muted" style={{ fontSize: '13px' }}>
                             Share your location so we know where to deliver your order.
                         </p>
 
@@ -188,7 +191,7 @@ const Makepayment = () => {
                                     )}
                                 </button>
                                 {locationError && (
-                                    <p className="text-danger mt-2" style={{fontSize:'13px'}}>
+                                    <p className="text-danger mt-2" style={{ fontSize: '13px' }}>
                                         {locationError}
                                     </p>
                                 )}
@@ -199,19 +202,18 @@ const Makepayment = () => {
                                     <span className="me-2">✅</span>
                                     <div>
                                         <strong>Location shared successfully!</strong>
-                                        <p className="mb-0" style={{fontSize:'12px'}}>
-                                            Lat: {userLocation.latitude.toFixed(6)}, 
+                                        <p className="mb-0" style={{ fontSize: '12px' }}>
+                                            Lat: {userLocation.latitude.toFixed(6)},
                                             Lng: {userLocation.longitude.toFixed(6)}
                                         </p>
                                     </div>
                                 </div>
 
-                                {/* Google Maps Preview */}
                                 <iframe
                                     title="delivery-location"
                                     width="100%"
                                     height="200"
-                                    style={{border: 'none', borderRadius: '8px'}}
+                                    style={{ border: 'none', borderRadius: '8px' }}
                                     src={`https://maps.google.com/maps?q=${userLocation.latitude},${userLocation.longitude}&z=15&output=embed`}>
                                 </iframe>
 
@@ -238,10 +240,17 @@ const Makepayment = () => {
                         <h6 className='text-danger'>{error}</h6>
 
                         <div className="mb-3 p-3 bg-light rounded">
-                            <p className="mb-1 text-muted" style={{fontSize:'12px'}}>TOTAL TO PAY</p>
+                            <p className="mb-1 text-muted" style={{ fontSize: '12px' }}>TOTAL TO PAY</p>
                             <h3 className="text-warning mb-0">
                                 Ksh {Number(totalAmount).toLocaleString()}
                             </h3>
+                        </div>
+
+                        {/* Order Reference */}
+                        <div className="mb-3 p-2 rounded" style={{ background: '#f8f9fa' }}>
+                            <p className="mb-0" style={{ fontSize: '11px', color: '#6b5a45', letterSpacing: '1px' }}>
+                                ORDER REFERENCE: <strong>{orderRef}</strong>
+                            </p>
                         </div>
 
                         {/* Location Status */}
@@ -254,37 +263,46 @@ const Makepayment = () => {
                             </small>
                         </div>
 
-                        <form onSubmit={handleSubmit}>
-                            <div className="mb-3">
-                                <label className="form-label text-dark">
-                                    M-Pesa Phone Number
-                                </label>
+                        {!paymentSuccess ? (
+                            <form onSubmit={handleSubmit}>
+                                <div className="mb-3">
+                                    <label className="form-label text-dark">
+                                        M-Pesa Phone Number
+                                    </label>
+                                    <input
+                                        type="number"
+                                        placeholder="254XXXXXXXXX"
+                                        className="form-control"
+                                        required
+                                        value={number}
+                                        onChange={(e) => setNumber(e.target.value)}
+                                    />
+                                    <small className="text-muted">
+                                        Enter number starting with 254
+                                    </small>
+                                </div>
+
                                 <input
-                                    type="number"
-                                    placeholder="254XXXXXXXXX"
-                                    className="form-control"
-                                    required
-                                    value={number}
-                                    onChange={(e) => setNumber(e.target.value)}
+                                    type="submit"
+                                    value="💳 Make Payment"
+                                    className="btn btn-success w-100"
+                                    disabled={loading || !locationShared}
                                 />
-                                <small className="text-muted">
-                                    Enter number starting with 254
-                                </small>
+
+                                {!locationShared && (
+                                    <small className="text-danger d-block text-center mt-2">
+                                        Share your location to enable payment
+                                    </small>
+                                )}
+                            </form>
+                        ) : (
+                            <div className="alert alert-success text-center">
+                                <h6>🎉 Payment Initiated!</h6>
+                                <p className="mb-0" style={{ fontSize: '12px' }}>
+                                    Complete the M-Pesa prompt on your phone.
+                                </p>
                             </div>
-
-                            <input
-                                type="submit"
-                                value="💳 Make Payment"
-                                className="btn btn-success w-100"
-                                disabled={loading || !locationShared}
-                            />
-
-                            {!locationShared && (
-                                <small className="text-danger d-block text-center mt-2">
-                                    Share your location to enable payment
-                                </small>
-                            )}
-                        </form>
+                        )}
 
                         <div className="mt-3 text-center">
                             <small className="text-muted">
@@ -295,6 +313,26 @@ const Makepayment = () => {
                 </div>
 
             </div>
+
+            {/* Post Payment Chat */}
+            {paymentSuccess && (
+                <div className="row mt-4">
+                    <div className="col-md-10 mx-auto">
+                        <div className="alert alert-success text-center mb-3">
+                            <h5>🎉 Order Confirmed! Reference: <strong>{orderRef}</strong></h5>
+                            <p className="mb-0">
+                                Complete the M-Pesa prompt on your phone. 
+                                Chat with us below for any questions about your order!
+                            </p>
+                        </div>
+                        <Orderchat
+                            orderRef={orderRef}
+                            buyerName="Customer"
+                        />
+                    </div>
+                </div>
+            )}
+
         </div>
     )
 }

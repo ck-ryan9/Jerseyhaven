@@ -20,6 +20,7 @@ import Bedroom from './components/Bedroom';
 import Outdoor from './components/Outdoor';
 import Livingroom from './components/Livingroom';
 import Diningroom from './components/Diningroom';
+import Admin from './components/Admin';
 
 function App() {
 
@@ -52,6 +53,7 @@ function App() {
           <Route path='/Outdoor' element={<Outdoor cart={cart} setCart={setCart} />} />
           <Route path='/livingroom' element={<Livingroom cart={cart} setCart={setCart} />} />
           <Route path='/Diningroom' element={<Diningroom cart={cart} setCart={setCart} />} />
+          <Route path='/admin' element={<Admin />} />
           <Route path='*' element={<Notfound />} />
         </Routes>
       </div>
