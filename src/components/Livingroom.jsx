@@ -60,7 +60,7 @@ const LivingRoom = ({ cart, setCart }) => {
                 <h4 className="text-warning mt-auto">Ksh {Number(product.product_cost).toLocaleString()}</h4>
                 <button className="btn btn-outline-info w-100 mb-2"
                   onClick={() => navigate("/makepayment", { state: { product } })}>
-                  Place Order
+                  Book Now
                 </button>
                 <button className="btn btn-outline-warning w-100"
                   onClick={() => addToCart(product)}>

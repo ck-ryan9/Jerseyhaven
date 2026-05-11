@@ -179,7 +179,7 @@ const Aboutus = () => {
           <div className="about-team-grid">
             {[
               {
-                name: "Amara Wanjiku",
+                name: "Ryan Mutuku",
                 role: "Founder & Creative Director",
                 bio: "15+ years of experience in luxury interior design across Kenya, Dubai, and London. Holds a Masters in Interior Architecture from the University of Nairobi.",
                 initial: "AW"

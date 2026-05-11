@@ -179,7 +179,7 @@ const Getproducts = ({ cart, setCart }) => {
                 <button
                   className="btn btn-outline-info w-100 mb-2"
                   onClick={() => navigate("/makepayment", { state: { product } })}>
-                  Place Order
+                  Book Now
                 </button>
                 <button
                   className="btn btn-outline-warning w-100"
